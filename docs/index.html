@@ -186,11 +186,11 @@ footer span{margin-right:auto}
     <li><h3>Add this to your AGENTS.md or CLAUDE.md</h3>
       <div class="copy"><button type="button">Copy</button><pre>When writing or correcting a prompt:
 - read https://raw.githubusercontent.com/LycurgusxLycurgus/overkill/main/OVERKILL.md and follow it
-- use Lite to make it shorter, Max to prove that it works
+- use Fast to improve or create one prompt or agentic flow on one real case, Max for two contrasting cases
 - show me the results, and never replace a prompt in use without my yes</pre></div></li>
     <li><h3>Choose how far to go</h3>
       <div class="two" style="margin-top:14px">
-        <div><pre>Use Overkill Lite on this prompt</pre><p class="cap">One cut, no judges. Lite trimmed about 11 percent of the words with roughly equal results.</p></div>
+        <div><pre>Use Overkill Fast on this prompt</pre><p class="cap">One real case. It corrects what fails, or shortens what already works.</p></div>
         <div><pre>Use Overkill Max on this prompt</pre><p class="cap">Start with a prompt or an idea. Max tests the answers. It takes many model calls, so use it for prompts you reuse.</p></div>
       </div></li>
   </ol>
@@ -213,14 +213,14 @@ footer span{margin-right:auto}
 <section><div class="wrap">
   <h2>What it cannot do yet</h2>
   <ul class="lim">
-    <li>Overkill does not cover prompts for agents using tools over many turns.</li>
+    <li>Agentic flows are experimental. Max for flows has only been tested with simulated models.</li>
     <li>Cant alone cannot guarantee a better answer.</li>
     <li>Finding the cause of a failure takes judgment. Have a person or a strong model review each fix.</li>
   </ul>
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>Overkill 0.1.5 beta</span><a href="https://github.com/LycurgusxLycurgus/overkill">GitHub</a><a href="https://github.com/LycurgusxLycurgus/overkill/issues">Report a problem</a></div></footer>
+<footer><div class="wrap"><span>Overkill 0.2.0 beta</span><a href="https://github.com/LycurgusxLycurgus/overkill">GitHub</a><a href="https://github.com/LycurgusxLycurgus/overkill/issues">Report a problem</a></div></footer>
 
 <script>
 const k=s=>s.replace(/^(\s*(?:- )?)([a-z_]+:)/gm,'$1<span class="k">$2</span>');

@@ -1,41 +1,58 @@
-# Overkill 0.1.5 beta: Find out whether your prompt helps
+# Overkill 0.2.0 beta: Fix a prompt, or a whole conversation, from the text alone
 
-### Meet Overkill, a prompting language close to the latent space
+### Bring your prompt and get back one that works
 
-Your prompt keeps growing. You explain a method the model already knows, then add a warning every time it slips.
+You have a prompt that almost works. You know the result is off, but not which line to blame, so you add another warning and hope.
 
-Overkill kills the overkill. The latent space is what a model learned in training and how it all connects. Instead of explaining a method again, you call it by its name, and you keep only the lines that change the answer.
+Now you paste the prompt and nothing else. Fast prepares a realistic case, uses your prompt on it and finds the decision that went wrong. Then it corrects that decision and leaves alone what already works. If your own rules get in each other's way, it rethinks the prompt and asks you only what it cannot decide for you.
 
-This is the first release, and it gives you two ways to work. Lite returns a shorter prompt in one pass. Max starts with your prompt or an idea and shows you whether the answers beat asking directly, where they fall short and what to keep.
+**[Try Fast](https://github.com/LycurgusxLycurgus/overkill/blob/v0.2.0-beta/fast.txt) by pasting it into your agent followed by your prompt.**
 
-**[Try Lite](https://github.com/LycurgusxLycurgus/overkill/blob/v0.1.5-beta/lite.txt) by pasting it into your agent followed by your prompt.**
+### Fix the whole conversation, not only the first answer
 
-### Find the one rule worth changing
+Some work takes many turns: an assistant that asks before it writes, or an agent that follows your project's instructions and saves files. A good first answer tells you little about how it ends.
 
-A group chat summary can list every task you accepted and still miss a question everyone needs to answer. Max checks each rule separately. Then a judge who sees only your goal, the request and two anonymous answers picks the more useful answer. Together those checks tell you when to strengthen a rule and when to try dropping it.
+[Fast for flows](https://github.com/LycurgusxLycurgus/overkill/blob/v0.2.0-beta/fast-flow.txt) has a simulated person use your flow from start to end. It reads the conversation, the commands and the files that changed, and corrects the instructions or the code behind the problem.
 
-### Before you run Max
+### Start from an idea
 
-Paste [the Max instructions](https://github.com/LycurgusxLycurgus/overkill/blob/v0.1.5-beta/OVERKILL.md), describe your goal and include any existing prompt. Save two fresh sets of requests for the final check. Your original stays in place until you approve a replacement.
+You can describe what you want and get the prompt or the flow written for you. When a choice changes the result, you get the question with an example and a recommendation before anything is written.
 
-Max takes many model calls. If your agent can't start other models, use the messages it gives you in fresh chats.
+### Pay for fewer words without losing what works
 
-### How often did a prompt beat asking directly?
+A prompt that already does its job is only shortened. The shorter version is compared with yours and used on the same case. If anything important is lost, you keep yours.
 
-Each row counts 24 readings from twelve new requests.
+### Serve two very different people with the same text
 
-| Job (24 readings) | Model | Wins | Ties | Failures |
-|---|---|---:|---:|---:|
-| Voice note to message | Sonnet 5.6 | 18 | 0 | 6 |
-| Group chat to decisions and tasks | Terra 6.1 | 17 | 1 | 6 |
-| Rough notes to concept file | Sonnet 5.6 | 24 | 0 | 0 |
+Max prepares two contrasting cases and looks for one edit that works for both. A gain in one can never hide a loss in the other. Use it for prompts and flows you will reuse, because it takes many more model calls.
 
-**The prompts won 17 to 24 of 24 readings per job.** The concept prompt also did the same work as the original with about a third of the tokens (574 instead of 1,616). Across 24 readings it won 11, tied twice and lost 11.
+### Before you start
 
-Claude Opus 5.6 judged each pair blind in both orders. These results cover three jobs with one judge family.
+- Paste the text files into any capable agent, or call the `.mjs` files from your own code with Node 22 or newer and your own way to call models.
+- Your original stays in place until you approve a replacement.
+- Fast replaces Lite. The earlier Lite stays available in the 0.1.5 beta.
+- Flows are experimental. Max for flows is new and has only been tested with simulated models.
+
+### What can one correction do?
+
+The instructions of one project where an agent works, before and after Fast:
+
+| | Before | After one correction |
+|---|---:|---:|
+| Obligations kept | 12 of 19 | **19 of 19** |
+| The person got the result | No | **Yes** |
+| Tokens the agent used | 26,278 | 26,585 |
+
+**Every obligation kept, for almost the same cost.**
+
+Measured once, with one simulated person and GPT-6.1 Terra as the agent. It shows what a correction can do, not how often it will.
 
 ### Changelog
 
-- Lite shortens an existing prompt in one pass.
-- Max writes or corrects a prompt, checks its rules and compares answers blind.
-- Three ready-to-use examples cover voice notes, group chats and concept files.
+- Fast corrects, redesigns, shortens or creates a prompt on one realistic case, which it can prepare itself.
+- Fast for flows does the same with a conversation or the files of a project.
+- Max works on two contrasting cases and repairs the best version while there is a different repair to try.
+- Max for flows does the same with two different people.
+- Prompts that improve other prompts can be tested with the ones they improve.
+- Every change is judged against the goal and the rules of the original, one by one.
+- Seven tested prompts are included to try with prompts that improve others.
